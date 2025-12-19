@@ -1,0 +1,46 @@
+import sympy as sp
+
+def secant_method():
+try:
+expr_input = input("Введіть функцію (наприклад, x**3 - x - 3): ")
+x = sp.symbols('x')
+expr = sp.sympify(expr_input)
+f = sp.lambdify(x, expr, "math")
+except:
+print("Помилка: некоректна функція")
+return
+
+try:
+    x0 = float(input("Введіть x0: "))
+    x1 = float(input("Введіть x1: "))
+    tol = float(input("Введіть точність: "))
+except ValueError:
+    print("Помилка: введіть числа")
+    return
+
+step = 0
+
+while True:
+    f0 = f(x0)
+    f1 = f(x1)
+
+    if f1 - f0 == 0:
+        print("Помилка: ділення на нуль")
+        return
+
+    x2 = x1 - f1 * (x1 - x0) / (f1 - f0)
+    step += 1
+
+    print("Крок", step, ": x =", round(x2, 6))
+
+    if abs(x2 - x1) < tol:
+        print("\nНаближений корінь:", round(x2, 6))
+        print("Кількість кроків:", step)
+        return
+
+    x0 = x1
+    x1 = x2
+
+
+if name == "main":
+secant_method()
